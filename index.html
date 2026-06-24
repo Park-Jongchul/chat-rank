@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6월 채팅 랭킹 🏆</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0d0d1a;
+      --card: #13132b;
+      --border: rgba(255,255,255,0.07);
+      --gold: #FFD700;
+      --silver: #C0C0C0;
+      --bronze: #CD7F32;
+      --purple: #8B5CF6;
+      --blue: #3B82F6;
+      --pink: #EC4899;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: var(--bg);
+      color: #e0e0e0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* 배경 글로우 */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -200px; left: 50%;
+      transform: translateX(-50%);
+      width: 800px; height: 500px;
+      background: radial-gradient(ellipse, rgba(139,92,246,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* 헤더 */
+    header {
+      text-align: center;
+      padding: 4rem 1rem 2rem;
+      position: relative;
+    }
+
+    .month-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #fff 0%, #a78bfa 60%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+
+    header p {
+      margin-top: 0.75rem;
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    /* 포디움 */
+    .podium-section {
+      max-width: 700px;
+      margin: 3rem auto 0;
+      padding: 0 1rem;
+    }
+
+    .podium {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .podium-item {
+      flex: 1;
+      max-width: 200px;
+      text-align: center;
+      position: relative;
+    }
+
+    .podium-avatar {
+      width: 70px; height: 70px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      margin: 0 auto 0.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .podium-item:nth-child(1) .podium-avatar {
+      background: radial-gradient(circle, rgba(192,192,192,0.3), rgba(192,192,192,0.1));
+      border: 2px solid var(--silver);
+      width: 60px; height: 60px;
+    }
+    .podium-item:nth-child(2) .podium-avatar {
+      background: radial-gradient(circle, rgba(255,215,0,0.3), rgba(255,215,0,0.1));
+      border: 3px solid var(--gold);
+      width: 80px; height: 80px;
+      box-shadow: 0 0 30px rgba(255,215,0,0.3);
+    }
+    .podium-item:nth-child(3) .podium-avatar {
+      background: radial-gradient(circle, rgba(205,127,50,0.3), rgba(205,127,50,0.1));
+      border: 2px solid var(--bronze);
+      width: 60px; height: 60px;
+    }
+
+    .podium-name {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .podium-item:nth-child(2) .podium-name { font-size: 1.15rem; }
+
+    .podium-count {
+      font-size: 0.85rem;
+      color: #888;
+      margin-bottom: 0.5rem;
+    }
+
+    .podium-item:nth-child(2) .podium-count { color: var(--gold); font-weight: 600; }
+
+    .podium-block {
+      border-radius: 12px 12px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 900;
+    }
+
+    .podium-item:nth-child(1) .podium-block {
+      background: linear-gradient(180deg, #3a3a5c, #2a2a44);
+      border: 1px solid rgba(192,192,192,0.3);
+      height: 100px;
+      color: var(--silver);
+    }
+    .podium-item:nth-child(2) .podium-block {
+      background: linear-gradient(180deg, #4a3a1a, #3a2a0a);
+      border: 1px solid rgba(255,215,0,0.4);
+      height: 150px;
+      color: var(--gold);
+    }
+    .podium-item:nth-child(3) .podium-block {
+      background: linear-gradient(180deg, #3a2a1a, #2a1a0a);
+      border: 1px solid rgba(205,127,50,0.3);
+      height: 75px;
+      color: var(--bronze);
+    }
+
+    /* 리스트 */
+    .rank-section {
+      max-width: 700px;
+      margin: 3rem auto 4rem;
+      padding: 0 1rem;
+    }
+
+    .rank-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #555;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .rank-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.1rem 1.5rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      animation: slideIn 0.5s ease both;
+    }
+
+    .rank-item:hover {
+      transform: translateX(6px);
+      border-color: rgba(139,92,246,0.4);
+      box-shadow: 0 4px 20px rgba(139,92,246,0.1);
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-20px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    .rank-item:nth-child(1) { animation-delay: 0.05s; }
+    .rank-item:nth-child(2) { animation-delay: 0.10s; }
+    .rank-item:nth-child(3) { animation-delay: 0.15s; }
+    .rank-item:nth-child(4) { animation-delay: 0.20s; }
+    .rank-item:nth-child(5) { animation-delay: 0.25s; }
+    .rank-item:nth-child(6) { animation-delay: 0.30s; }
+    .rank-item:nth-child(7) { animation-delay: 0.35s; }
+
+    .rank-num {
+      font-size: 1.3rem;
+      font-weight: 900;
+      width: 32px;
+      text-align: center;
+      color: #444;
+      flex-shrink: 0;
+    }
+
+    .rank-emoji {
+      font-size: 1.5rem;
+      width: 36px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .rank-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .rank-info-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.4rem;
+    }
+
+    .rank-info .name {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .rank-info .count {
+      font-size: 0.85rem;
+      color: #666;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .bar-wrap {
+      height: 6px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .bar {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 1s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* 총계 */
+    .stats {
+      max-width: 700px;
+      margin: 0 auto 5rem;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .stat-card .num {
+      font-size: 2rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-card .label {
+      font-size: 0.8rem;
+      color: #555;
+      margin-top: 0.25rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #333;
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="month-badge">2026 · JUNE</div>
+  <h1>💬 채팅 왕 랭킹</h1>
+  <p>AI 모임 함께자라기 · 6월 한 달 채팅 순위</p>
+</header>
+
+<!-- 포디움 -->
+<div class="podium-section">
+  <div class="podium">
+    <!-- 2위 -->
+    <div class="podium-item">
+      <div class="podium-avatar">🐙</div>
+      <div class="podium-name">오들</div>
+      <div class="podium-count">199건</div>
+      <div class="podium-block">2</div>
+    </div>
+    <!-- 1위 -->
+    <div class="podium-item">
+      <div class="podium-avatar">👑</div>
+      <div class="podium-name">상수</div>
+      <div class="podium-count">326건</div>
+      <div class="podium-block">1</div>
+    </div>
+    <!-- 3위 -->
+    <div class="podium-item">
+      <div class="podium-avatar">🦁</div>
+      <div class="podium-name">로열짱</div>
+      <div class="podium-count">151건</div>
+      <div class="podium-block">3</div>
+    </div>
+  </div>
+</div>
+
+<!-- 4~10위 -->
+<div class="rank-section">
+  <div class="rank-title">4위 ~ 10위</div>
+
+  <div class="rank-item">
+    <div class="rank-num">4</div>
+    <div class="rank-emoji">⚔️</div>
+    <div class="rank-info">
+      <div class="rank-info-top">
+        <span class="name">쵸파</span>
+        <span class="count">127건</span>
+      </div>
+      <div class="bar-wrap"><div class="bar" data-pct="39" style="background: linear-gradient(90deg,#8B5CF6,#6366f1);"></div></div>
+    </div>
+  </div>
+
+  <div class="rank-item">
+    <div class="rank-num">5</div>
+    <div class="rank-emoji">🌟</div>
+    <div class="rank-info">
+      <div class="rank-info-top">
+        <span class="name">유니</span>
+        <span class="count">101건</span>
+      </div>
+      <div class="bar-wrap"><div class="bar" data-pct="31" style="background: linear-gradient(90deg,#3B82F6,#06b6d4);"></div></div>
+    </div>
+  </div>
+
+  <div class="rank-item">
+    <div class="rank-num">6</div>
+    <div class="rank-emoji">🌿</div>
+    <div class="rank-info">
+      <div class="rank-info-top">
+        <span class="name">구야</span>
+        <span class="count">84건</span>
+      </div>
+      <div class="bar-wrap"><div class="bar" data-pct="26" style="background: linear-gradient(90deg,#10b981,#34d399);"></div></div>
+    </div>
+  </div>
+
+  <div class="rank-item">
+    <div class="rank-num">7</div>
+    <div class="rank-emoji">🌸</div>
+    <div class="rank-info">
+      <div class="rank-info-top">
+        <span class="name">다영</span>
+        <span class="count">66건</span>
+      </div>
+      <div class="bar-wrap"><div class="bar" data-pct="20" style="background: linear-gradient(90deg,#EC4899,#f43f5e);"></div></div>
+    </div>
+  </div>
+
+  <div class="rank-item">
+    <div class="rank-num">8</div>
+    <div class="rank-emoji">🏝️</div>
+    <div class="rank-info">
+      <div class="rank-info-top">
+        <span class="name">독도</span>
+        <span class="count">59건</span>
+      </div>
+      <div class="bar-wrap"><div class="bar" data-pct="18" style="background: linear-gradient(90deg,#f59e0b,#fbbf24);"></div></div>
+    </div>
+  </div>
+
+  <div class="rank-item">
+    <div class="rank-num">9</div>
+    <div class="rank-emoji">💻</div>
+    <div class="rank-info">
+      <div class="rank-info-top">
+        <span class="name">종철</span>
+        <span class="count">44건</span>
+      </div>
+      <div class="bar-wrap"><div class="bar" data-pct="13" style="background: linear-gradient(90deg,#6366f1,#818cf8);"></div></div>
+    </div>
+  </div>
+
+  <div class="rank-item">
+    <div class="rank-num">10</div>
+    <div class="rank-emoji">🎯</div>
+    <div class="rank-info">
+      <div class="rank-info-top">
+        <span class="name">지민</span>
+        <span class="count">44건</span>
+      </div>
+      <div class="bar-wrap"><div class="bar" data-pct="13" style="background: linear-gradient(90deg,#a855f7,#c084fc);"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 통계 -->
+<div class="stats">
+  <div class="stat-card">
+    <div class="num">1,458</div>
+    <div class="label">6월 총 메시지 수</div>
+  </div>
+  <div class="stat-card">
+    <div class="num">19</div>
+    <div class="label">총 참여자 수</div>
+  </div>
+</div>
+
+<footer>AI 모임 함께자라기 · 2026년 6월 채팅 집계</footer>
+
+<script>
+  // 바 애니메이션
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.bar').forEach(bar => {
+      const pct = bar.dataset.pct;
+      bar.style.width = '0%';
+      setTimeout(() => { bar.style.width = pct + '%'; }, 300);
+    });
+  });
+</script>
+</body>
+</html>
